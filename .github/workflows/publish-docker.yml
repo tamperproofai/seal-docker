@@ -1,0 +1,27 @@
+name: Publish Seal Demo Docker Image
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and verify container image
+        run: |
+          docker build -t ghcr.io/tamperproofai/seal-demo:latest .
+          docker run --rm ghcr.io/tamperproofai/seal-demo:latest
+          docker push ghcr.io/tamperproofai/seal-demo:latest
