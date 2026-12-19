@@ -20,8 +20,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and verify container image
+      - name: Build and verify container image (CLI + libseal.so + zero-leak audit)
         run: |
-          docker build -t ghcr.io/tamperproofai/seal-demo:latest .
-          docker run --rm ghcr.io/tamperproofai/seal-demo:latest
+          bash verify_zero_leaks.sh --image ghcr.io/tamperproofai/seal-demo:latest
           docker push ghcr.io/tamperproofai/seal-demo:latest
